@@ -8,8 +8,8 @@ assignees: ""
 
 ## Documentation Issue
 
-- **File/Section**: 
-- **Type**: 
+- **File/Section**:
+- **Type**:
   - [ ] Missing documentation
   - [ ] Incorrect/outdated information
   - [ ] Unclear/confusing explanation

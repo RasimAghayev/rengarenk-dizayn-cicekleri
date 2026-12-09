@@ -8,17 +8,17 @@ assignees: ""
 
 ## Environment
 
-- **Docker Image Tag**: 
+- **Docker Image Tag**:
 - **Stack Versions** (from `docker compose config`):
-  - 
-- **OS**: 
-- **Browser** (if applicable): 
+  -
+- **OS**:
+- **Browser** (if applicable):
 
 ## Steps to Reproduce
 
-1. 
-2. 
-3. 
+1.
+2.
+3.
 
 ## Expected Behavior
 
@@ -30,9 +30,9 @@ What actually happens?
 
 ## Evidence
 
-- **Logs** (redacted): 
-- **Screenshots**: 
-- **Error Output** (redacted): 
+- **Logs** (redacted):
+- **Screenshots**:
+- **Error Output** (redacted):
 
 ## Severity
 

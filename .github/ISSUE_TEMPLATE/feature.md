@@ -13,6 +13,7 @@ What problem does this feature solve? Why is it needed?
 ## Proposed Solution
 
 Describe the solution you'd like. Be specific about:
+
 - API changes
 - UI/UX changes
 - Database/schema changes

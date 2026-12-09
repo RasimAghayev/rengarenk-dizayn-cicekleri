@@ -15,24 +15,26 @@
 ### Commercial Support
 
 For enterprise support, SLAs, or custom development:
+
 - **Email**: support@rasimaghayev.com
 - **Website**: https://rasimaghayev.com
 
 ## Office Hours
 
 Maintainers are typically available:
+
 - **Days**: Monday–Friday
 - **Time**: 09:00–18:00 (UTC+4)
 - **Location**: GitHub Discussions / Issues
 
 ## Response Times
 
-| Channel | Initial Response | Resolution |
-|---------|------------------|------------|
-| GitHub Discussions | 1–2 business days | Varies |
-| GitHub Issues (Bug) | 4 hours (P0) – 1 week (P3) | Per severity |
-| GitHub Issues (Feature) | 1–2 weeks | Per roadmap |
-| Commercial Email | 4 business hours | Per SLA |
+| Channel                 | Initial Response           | Resolution   |
+| ----------------------- | -------------------------- | ------------ |
+| GitHub Discussions      | 1–2 business days          | Varies       |
+| GitHub Issues (Bug)     | 4 hours (P0) – 1 week (P3) | Per severity |
+| GitHub Issues (Feature) | 1–2 weeks                  | Per roadmap  |
+| Commercial Email        | 4 business hours           | Per SLA      |
 
 ## Before Asking
 
