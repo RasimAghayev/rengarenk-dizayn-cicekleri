@@ -35,3 +35,9 @@ Thumbs.db
 # Secret-scan hook scratch output (see .githooks/)
 .secret-scan-tmp/
 gitleaks-report.json
+
+# Repo standards: secrets and IDE artifacts (CLAUDE.md)
+id_rsa*
+id_ed25519*
+.idea/
+
