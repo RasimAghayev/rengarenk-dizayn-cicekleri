@@ -8,13 +8,13 @@ Add `vitest`, `@vitest/coverage-v8`, `jsdom`, `@testing-library/react`, `@testin
 
 ### Packages
 
-| Package | Selected version | Latest stable (at decision) | License | Maintenance | Weekly downloads | Size (unpacked, approx.) |
-|---|---|---|---|---|---|---|
-| vitest | ^5.1.0 | 5.1.0 | MIT | Sustainable | ~180M | ~12 MB |
-| @vitest/coverage-v8 | ^5.1.0 | 5.1.0 | MIT | Sustainable (vitest org) | bundled with vitest | ~2 MB |
-| jsdom | ^31.0.1 | 31.0.1 | MIT | Active | ~154M | ~8 MB |
-| @testing-library/react | ^16.3.3 | 16.3.3 | MIT | Active | ~92M | ~1 MB |
-| @testing-library/dom | ^10.4.2 | 10.4.2 | MIT | Active | bundled with RTL | ~0.5 MB |
+| Package                | Selected version | Latest stable (at decision) | License | Maintenance              | Weekly downloads    | Size (unpacked, approx.) |
+| ---------------------- | ---------------- | --------------------------- | ------- | ------------------------ | ------------------- | ------------------------ |
+| vitest                 | ^5.1.0           | 5.1.0                       | MIT     | Sustainable              | ~180M               | ~12 MB                   |
+| @vitest/coverage-v8    | ^5.1.0           | 5.1.0                       | MIT     | Sustainable (vitest org) | bundled with vitest | ~2 MB                    |
+| jsdom                  | ^31.0.1          | 31.0.1                      | MIT     | Active                   | ~154M               | ~8 MB                    |
+| @testing-library/react | ^16.3.3          | 16.3.3                      | MIT     | Active                   | ~92M                | ~1 MB                    |
+| @testing-library/dom   | ^10.4.2          | 10.4.2                      | MIT     | Active                   | bundled with RTL    | ~0.5 MB                  |
 
 ### What already covers this
 

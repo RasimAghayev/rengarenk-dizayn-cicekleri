@@ -65,7 +65,9 @@ describe("ProductPermissionsManagement - backend-wired CRUD panel", () => {
       table: "product_permissions",
       operation: "select",
     });
-    expect(screen.getByRole("button", { name: /add new permission/i })).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: /add new permission/i }),
+    ).toBeTruthy();
   });
 
   it("TC_PRODUCTPERMS_SMOKE_002 shows the empty state when there are no permissions", async () => {
@@ -73,9 +75,7 @@ describe("ProductPermissionsManagement - backend-wired CRUD panel", () => {
 
     renderPanel();
 
-    expect(
-      await screen.findByText(/No permissions found/i),
-    ).toBeTruthy();
+    expect(await screen.findByText(/No permissions found/i)).toBeTruthy();
   });
 
   it("TC_PRODUCTPERMS_ERROR_001 surfaces a destructive toast when the fetch fails", async () => {
