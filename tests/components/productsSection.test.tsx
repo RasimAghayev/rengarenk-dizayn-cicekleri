@@ -47,7 +47,12 @@ describe("ProductsSection - product grid rendering", () => {
   it("TC_CASH_UI_PRODUCTS_002 flags out-of-stock products and does not add them", () => {
     const props = renderSection({
       filteredProducts: [
-        makeProduct({ id: 3, name: "Sold Out Item", inStock: false, stockQuantity: 0 }),
+        makeProduct({
+          id: 3,
+          name: "Sold Out Item",
+          inStock: false,
+          stockQuantity: 0,
+        }),
       ],
     });
 

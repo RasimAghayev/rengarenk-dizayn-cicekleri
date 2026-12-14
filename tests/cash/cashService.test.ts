@@ -137,7 +137,7 @@ describe("cashService.getProducts", () => {
     await expect(getProducts("All Products")).resolves.toEqual(mockProducts);
   });
 
-  it("TC_CASHSERVICE_PRODUCTS_005 treats an empty database result as \"use the fallback list\"", async () => {
+  it('TC_CASHSERVICE_PRODUCTS_005 treats an empty database result as "use the fallback list"', async () => {
     setQueryResponder(() => ({ data: [], error: null }));
 
     const result = await getProducts("Clothing");
