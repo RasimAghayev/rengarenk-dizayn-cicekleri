@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "rengarenk-dizayn-cicekleri"
+abstract: "Lovable-generated React app: Vite + TypeScript + React + shadcn-ui + Tailwind CSS; editable via Lovable.dev or local IDE"
+type: software
+authors:
+  - family-names: "Aghayev"
+    given-names: "Rasim"
+repository-code: "https://github.com/RasimAghayev/rengarenk-dizayn-cicekleri"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-15"
+keywords: []
