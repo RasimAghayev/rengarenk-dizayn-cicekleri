@@ -238,19 +238,14 @@ describe("useCashRegister - stock guards", () => {
 
   it("TC_CASH_STOCK_003 re-syncs cached cart items with the freshly fetched stock level", async () => {
     const stored = makeProduct({ id: 1, price: 10.5, stockQuantity: 3 });
-    localStorage.setItem(
-      "cart",
-      JSON.stringify([{ ...stored, quantity: 1 }]),
-    );
+    localStorage.setItem("cart", JSON.stringify([{ ...stored, quantity: 1 }]));
     localStorage.setItem("cartTotal", "10.5");
 
     const { result } = await renderRegister([
       { ...stored, stockQuantity: 0, inStock: false },
     ]);
 
-    await waitFor(() =>
-      expect(result.current.cart[0]?.stockQuantity).toBe(0),
-    );
+    await waitFor(() => expect(result.current.cart[0]?.stockQuantity).toBe(0));
     expect(result.current.cart[0]?.inStock).toBe(false);
     expect(result.current.total).toBe(10.5);
   });
