@@ -6,9 +6,7 @@ import {
   getProducts,
 } from "@/features/cash/services/cashService";
 import { toast } from "@/hooks/use-toast";
-import {
-  categories as mockCategories,
-} from "@/components/cash/mockData";
+import { categories as mockCategories } from "@/components/cash/mockData";
 import type { Product } from "@/types/cash-register";
 import { makeProduct } from "../helpers/fixtures";
 

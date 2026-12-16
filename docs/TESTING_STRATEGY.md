@@ -66,6 +66,7 @@ devDependencies in `package.json`, so nothing is installed ad hoc:
 make test
 # or: docker build --target test -t rengarenk:test .
 ```
+
 Exit code 0 = green.
 
 `COMPOSE_PROJECT_NAME=rengarenk-p11` and the repo's reserved port block (20070-20079, `projects/info/state/ports.md`)
