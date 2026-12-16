@@ -21,6 +21,10 @@ updates:
     schedule: { interval: "weekly", day: "monday", time: "06:00", timezone: "Asia/Baku" }
     labels: ["dependencies"]
     commit-message: { prefix: "build", include: "scope" }
+    ignore:
+      # typescript-eslint 8.x supports typescript >=4.8.4 <6.1.0 only.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]

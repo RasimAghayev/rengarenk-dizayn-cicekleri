@@ -2,9 +2,12 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, test, preview]
   pull_request:
-    branches: [main]
+    branches: [main, test, preview]
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.head_ref || github.ref }}

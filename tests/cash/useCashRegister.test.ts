@@ -8,7 +8,6 @@ import {
 import { toast } from "@/hooks/use-toast";
 import {
   categories as mockCategories,
-  products as mockProducts,
 } from "@/components/cash/mockData";
 import type { Product } from "@/types/cash-register";
 import { makeProduct } from "../helpers/fixtures";
@@ -386,10 +385,9 @@ describe("useCashRegister - data loading and persistence", () => {
     });
   });
 
-  it("TC_CASH_FALLBACK_001 exposes the mock product list used when the backend has no rows", async () => {
+  it("TC_CASH_FALLBACK_001 leaves the product list empty when the backend has no rows (no silent mock injection)", async () => {
     const { result } = await renderRegister([]);
 
     expect(result.current.allProducts).toEqual([]);
-    expect(mockProducts.length).toBeGreaterThan(0);
   });
 });

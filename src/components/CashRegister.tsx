@@ -34,7 +34,6 @@ const CashRegister: React.FC<CashRegisterProps> = ({ viewMode }) => {
     removeFromCart,
     handleBarcodeScanned,
     clearCart,
-    productInfoData,
   } = useCashRegister();
 
   if (viewMode === "categories") {

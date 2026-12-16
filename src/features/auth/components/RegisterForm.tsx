@@ -58,7 +58,7 @@ const RegisterForm = () => {
 
     try {
       // Use our hook instead of direct Supabase call
-      const { data, error } = await signUp(formData.email, formData.password, {
+      const { error } = await signUp(formData.email, formData.password, {
         first_name: formData.firstName,
         last_name: formData.lastName,
         role: "client",

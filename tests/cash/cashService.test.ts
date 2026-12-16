@@ -9,6 +9,7 @@ import {
 } from "@/components/cash/mockData";
 import {
   recordedCalls,
+  recordedFilters,
   resetSupabaseMock,
   setQueryResponder,
 } from "../helpers/supabaseMock";
@@ -117,6 +118,11 @@ describe("cashService.getProducts", () => {
     expect(recordedCalls).toContainEqual({
       table: "products",
       operation: "select",
+    });
+    expect(recordedFilters).toContainEqual({
+      table: "products",
+      column: "category",
+      value: "Electronics",
     });
   });
 

@@ -24,6 +24,14 @@ let responder: QueryResponder = DEFAULT_RESPONDER;
 
 export const recordedCalls: RecordedCall[] = [];
 
+export interface RecordedFilter {
+  table: string;
+  column: string;
+  value: unknown;
+}
+
+export const recordedFilters: RecordedFilter[] = [];
+
 export function setQueryResponder(next: QueryResponder): void {
   responder = next;
 }
@@ -31,6 +39,7 @@ export function setQueryResponder(next: QueryResponder): void {
 export function resetSupabaseMock(): void {
   responder = DEFAULT_RESPONDER;
   recordedCalls.length = 0;
+  recordedFilters.length = 0;
 }
 
 /**
@@ -68,7 +77,8 @@ class QueryBuilder implements PromiseLike<QueryResult> {
   delete(): this {
     return this.record("delete");
   }
-  eq(): this {
+  eq(column: string, value: unknown): this {
+    recordedFilters.push({ table: this.table, column, value });
     return this.record("eq");
   }
   neq(): this {

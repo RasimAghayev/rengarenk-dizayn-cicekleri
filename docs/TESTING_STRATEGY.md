@@ -58,25 +58,15 @@ tests/
 
 ## How to run
 
-The repo gate (`make test` → `docker build --target test`) type-checks with `npx tsc -b`; it does **not**
-run this suite, because wiring a runner into `package.json`/Dockerfile/CI is outside this phase's scope.
-Until that wiring lands, run the suite in Docker against the repo's own `test` stage image:
+The repo gate (`make test` → `docker build --target test`) runs `npm run test && npx tsc -b`: this vitest suite
+(`vitest run --config tests/vitest.config.ts`) and then the type-check. The runner packages are regular
+devDependencies in `package.json`, so nothing is installed ad hoc:
 
 ```sh
-# 1. Build the repo's test stage (npm ci + vite build + tsc -b)
-docker build --target test -t rengarenk-p11:test .
-
-# 2. Run the suite inside that image. The runner packages are installed into the
-#    container's own node_modules only (--no-save --no-package-lock): the repo's
-#    package.json / package-lock.json are never touched.
-docker run --rm rengarenk-p11:test sh -c "\
-  npm i --no-save --no-package-lock \
-    vitest@5.1.0 @vitest/coverage-v8@5.1.0 jsdom@31.0.1 \
-    @testing-library/react@16.3.3 @testing-library/dom@10.4.1 && \
-  npx vitest run --config tests/vitest.config.ts --coverage"
+make test
+# or: docker build --target test -t rengarenk:test .
 ```
-
-Exit code 0 = green. Add `--coverage` for the coverage table; omit it for the fast path (~5 s).
+Exit code 0 = green.
 
 `COMPOSE_PROJECT_NAME=rengarenk-p11` and the repo's reserved port block (20070-20079, `projects/info/state/ports.md`)
 are used for any container that needs a name/namespace; the test run itself needs no published port.
