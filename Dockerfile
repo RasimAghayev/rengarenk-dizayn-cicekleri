@@ -21,16 +21,23 @@
 # `ProtectedRoute`/`AdminLayout` (see docs/TECHNICAL_DEBT.md P0 #2). No
 # future edit to this Dockerfile should switch that script.
 #
-# No unit/integration test suite exists in this repo yet (zero test files,
-# no test runner configured - see docs/BASELINE.md). The `test` stage below
-# gates on a real, already-available static check (the TypeScript project-
-# reference build/type-check) rather than a fabricated test-runner pass.
-# This is documented as a real gap for Phase 11, not hidden.
+# No unit/integration test suite existed in this repo until Phase 11
+# (tests/ added, vitest 5.1.0 + jsdom + RTL, 66 cases = 65 pass + 1 expected
+# fail - see docs/TESTING_STRATEGY.md and docs/TEST_REPORT.md). The `test`
+# stage below now runs that suite (`npm run test` = `vitest run --config
+# tests/vitest.config.ts`) in addition to the TypeScript project-reference
+# build/type-check. A failure in either step fails the whole image build
+# (see header note on the FROM chain). The expected-fail case
+# (`TC_CASH_STOCK_004`, `it.fails`) is a documented production defect
+# (R8, not fixed) and exits 0 by design, so the stage stays green until the
+# defect is fixed and the `it.fails` wrapper is removed.
+#
+# `npm run lint` is deliberately still NOT in this gate (see below).
 
 ############################################################
 # base - pinned exact version + digest, shared by every stage
 ############################################################
-FROM node:26.13.0-alpine3.24@sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216 AS base
+FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS base
 WORKDIR /app
 
 ############################################################
@@ -49,7 +56,7 @@ COPY package.json package-lock.json ./
 # incompatible, masked by --legacy-peer-deps. Bumped to
 # @vitejs/plugin-react-swc@4.3.3 (peer "^4||^5||^6||^7||^8") and
 # lovable-tagger@1.3.5 (peer ">=5.0.0 <9.0.0"), both registry-confirmed to
-# support vite 8. A plain `npm ci` now succeeds with no peer override.
+# TypeScript pinned to a version compatible with typescript-eslint peer range.
 RUN --mount=type=cache,target=/root/.npm \
     npm ci
 
@@ -58,6 +65,10 @@ RUN --mount=type=cache,target=/root/.npm \
 # header). Fails the whole build if the SPA doesn't compile.
 ############################################################
 FROM deps AS build
+ARG VITE_SUPABASE_URL=https://placeholder.supabase.co
+ARG VITE_SUPABASE_ANON_KEY=placeholder-anon-key
+ENV VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+ENV VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
 COPY . .
 RUN npm run build
 
@@ -85,7 +96,7 @@ RUN npm run build
 # the itemized list and owners; `make lint` already runs this non-blocking.
 ############################################################
 FROM build AS test
-RUN npx tsc -b
+RUN npm run test && npx tsc -b
 
 ############################################################
 # runtime - nginx (unprivileged image: already non-root uid 101, exec-form
