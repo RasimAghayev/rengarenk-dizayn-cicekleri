@@ -47,7 +47,9 @@ function fillForm({
   fireEvent.change(screen.getByLabelText("Last Name"), {
     target: { value: "User" },
   });
-  fireEvent.change(screen.getByLabelText("Email"), { target: { value: email } });
+  fireEvent.change(screen.getByLabelText("Email"), {
+    target: { value: email },
+  });
   fireEvent.change(screen.getByLabelText("Password"), {
     target: { value: password },
   });
@@ -91,9 +93,7 @@ describe("RegisterForm - registration cannot self-assign the admin role", () => 
     fillForm();
     submit();
 
-    await waitFor(() =>
-      expect(screen.getByText("login page")).toBeTruthy(),
-    );
+    await waitFor(() => expect(screen.getByText("login page")).toBeTruthy());
     expect(toastSpy).toHaveBeenCalledWith(
       expect.objectContaining({ title: "Registration successful" }),
     );

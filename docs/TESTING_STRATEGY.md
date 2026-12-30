@@ -10,19 +10,19 @@ recorded in `docs/TEST_REPORT.md` as one of: `PASS` / `FAIL` / `BLOCKED` / `NOT 
 A case is `PASS` only after it has actually been executed. The test title in the source file carries the
 same ID, so a report row can always be traced to a single `it(...)` block.
 
-Known-defect cases use Vitest's `it.fails(...)`: the body asserts the *intended* contract and is expected to
+Known-defect cases use Vitest's `it.fails(...)`: the body asserts the _intended_ contract and is expected to
 fail while the defect exists. The suite stays green, the defect stays visible, and the test starts failing
 loudly the moment somebody fixes it — at which point the `it.fails` wrapper must be removed.
 
 ## Stack and runner
 
-| Concern | Choice | Why |
-|---|---|---|
-| Test runner | Vitest 5.1.0 | Vite-native; reuses the app's own transform pipeline (`@vitejs/plugin-react-swc`) and `resolve.alias` |
-| Environment | jsdom 31.0.1 | React component rendering without a real browser |
-| Component queries | `@testing-library/react` 16.3.3 + `@testing-library/dom` 10.4.1 | Behaviour-level queries (role/label/text), React 19 compatible |
-| Coverage | `@vitest/coverage-v8` 5.1.0 | V8 native, no extra instrumentation step |
-| Assertions/mocks | Vitest built-ins (`expect`, `vi`) | No Jest, no sinon, no extra assertion library |
+| Concern           | Choice                                                          | Why                                                                                                   |
+| ----------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Test runner       | Vitest 5.1.0                                                    | Vite-native; reuses the app's own transform pipeline (`@vitejs/plugin-react-swc`) and `resolve.alias` |
+| Environment       | jsdom 31.0.1                                                    | React component rendering without a real browser                                                      |
+| Component queries | `@testing-library/react` 16.3.3 + `@testing-library/dom` 10.4.1 | Behaviour-level queries (role/label/text), React 19 compatible                                        |
+| Coverage          | `@vitest/coverage-v8` 5.1.0                                     | V8 native, no extra instrumentation step                                                              |
+| Assertions/mocks  | Vitest built-ins (`expect`, `vi`)                               | No Jest, no sinon, no extra assertion library                                                         |
 
 Versions are the latest stable published on npm at the time of writing (checked from inside
 `node:26.13.0-alpine3.24`, the repo's own base image) and are compatible with the repo's `vite ^8.3.7`
@@ -83,14 +83,14 @@ are used for any container that needs a name/namespace; the test run itself need
 
 ## Layers
 
-| Layer | Where | What it proves |
-|---|---|---|
-| Unit — hook logic | `tests/cash/useCashRegister.test.ts` | cart arithmetic, stock guards, change/debt math, barcode lookup, search filtering, localStorage persistence, error fallbacks |
-| Unit — service mapping | `tests/cash/cashService.test.ts` | snake_case → domain mapping, category filtering, mock-data fallback on error/empty |
-| Unit — pure helper | `tests/lib/cn.test.ts` | Tailwind class merge/conflict resolution |
-| Component | `tests/components/productsSection.test.tsx`, `tests/auth/registerForm.test.tsx` | rendering, disabled/enabled states, click targets, form validation and submit payloads |
-| Integration | `tests/auth/protectedRoute.test.tsx`, `tests/permissions/*.test.tsx` | real routing + real page components + real Supabase query call-sites against a mocked transport |
-| Build smoke | Docker `test` stage (`npx tsc -b` + `npm run build`) | the SPA still compiles and `dist/index.html` is produced (`TC_BUILD_SMOKE_001`) |
+| Layer                  | Where                                                                           | What it proves                                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Unit — hook logic      | `tests/cash/useCashRegister.test.ts`                                            | cart arithmetic, stock guards, change/debt math, barcode lookup, search filtering, localStorage persistence, error fallbacks |
+| Unit — service mapping | `tests/cash/cashService.test.ts`                                                | snake_case → domain mapping, category filtering, mock-data fallback on error/empty                                           |
+| Unit — pure helper     | `tests/lib/cn.test.ts`                                                          | Tailwind class merge/conflict resolution                                                                                     |
+| Component              | `tests/components/productsSection.test.tsx`, `tests/auth/registerForm.test.tsx` | rendering, disabled/enabled states, click targets, form validation and submit payloads                                       |
+| Integration            | `tests/auth/protectedRoute.test.tsx`, `tests/permissions/*.test.tsx`            | real routing + real page components + real Supabase query call-sites against a mocked transport                              |
+| Build smoke            | Docker `test` stage (`npx tsc -b` + `npm run build`)                            | the SPA still compiles and `dist/index.html` is produced (`TC_BUILD_SMOKE_001`)                                              |
 
 ## Mocking policy
 
@@ -98,7 +98,7 @@ Mocked (with a reason):
 
 - **`@/integrations/supabase/client`** — the only external system. The mock implements the query-builder chain
   the app uses (`from().select().eq()…`, `insert/update/delete`, `rpc`, `auth`) and **records** every
-  table/operation so tests can assert *which* data was requested, not only what rendered.
+  table/operation so tests can assert _which_ data was requested, not only what rendered.
   No test performs network I/O; the suite is deterministic and offline.
 - **`@/features/cash/services/cashService`** in hook tests — so the hook's own state machine is tested in
   isolation; the service has its own dedicated tests.
@@ -146,7 +146,7 @@ mock-data admin shells.
   run with the Docker command above. Wiring requires a standing-decision-3 entry in
   `docs/DEPENDENCY_DECISIONS.md` plus a one-line `test` script — an Orchestrator-level follow-up.
 - **No real Supabase.** The transport is mocked, so RLS policies and the ~80 % of the schema that is not
-  version-controlled are *not* verified by these tests. Only the client-side call-sites and mapping are.
+  version-controlled are _not_ verified by these tests. Only the client-side call-sites and mapping are.
 - **jsdom is not a browser.** Layout, CSS, real camera (`getUserMedia`), and `MediaRecorder` behaviour are not
   exercised. There is no Playwright/Cypress E2E layer.
 - **No performance/load testing** — this is a static SPA with no server of its own.

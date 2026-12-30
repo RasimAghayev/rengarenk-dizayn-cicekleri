@@ -65,9 +65,7 @@ describe("SuperAdminPage - dashboard smoke test", () => {
 
     renderPage();
 
-    expect(
-      await screen.findByText("Administration Dashboard"),
-    ).toBeTruthy();
+    expect(await screen.findByText("Administration Dashboard")).toBeTruthy();
     await waitFor(() => expect(screen.getByText("12")).toBeTruthy());
     expect(screen.getByText("5")).toBeTruthy();
     expect(screen.getByText("7")).toBeTruthy();
